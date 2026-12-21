@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e0e">
+  <title>垢抜け関西人の服装診断｜お前に似合う服装、知ってる？</title>
+  <meta name="description" content="10問に答えるだけで、自分に合うファッション系統と垢抜けるための改善ポイント、おすすめコーデ3選、まず揃えるべきアイテムTOP3が分かる中高生男子向け服装診断。">
+  <meta property="og:title" content="垢抜け関西人の服装診断">
+  <meta property="og:description" content="お前に似合う服装、知ってる？10問で、自分に合うファッションと垢抜けるための改善ポイントが分かる！">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app" id="app">
+
+    <!-- ===== スタート画面 ===== -->
+    <section class="screen screen--start is-active" id="screen-start" aria-labelledby="start-title">
+      <div class="start">
+        <p class="eyebrow">FASHION TYPE DIAGNOSIS</p>
+        <p class="brand">垢抜け関西人の服装診断</p>
+
+        <h1 class="start__title" id="start-title">お前に似合う服装、<br>知ってる？</h1>
+
+        <div class="hero">
+          <div class="hero__types" aria-hidden="true">
+            <span>CLEAN</span><span>CASUAL</span><span>STREET</span><span>KOREAN</span>
+          </div>
+          <img class="hero__char js-char" src="./char.webp" width="581" height="760" alt="「関西人」と書かれたTシャツを着た、ヘッドバンドのキャラクター（垢抜け関西人）">
+          <p class="bubble bubble--hero">何着たらええか<br>分からん？<br><strong>任せとき！</strong></p>
+        </div>
+
+        <p class="start__lead">10問に答えるだけで、自分に合うファッションと垢抜けるための改善ポイントが分かる！</p>
+
+        <ul class="start__gets" aria-label="診断で分かること">
+          <li><span>01</span>自分に合うファッション系統</li>
+          <li><span>02</span>今の服装の改善ポイント</li>
+          <li><span>03</span>おすすめコーデ3選</li>
+          <li><span>04</span>まず揃えるアイテムTOP3</li>
+        </ul>
+
+        <button type="button" class="btn btn--primary btn--xl" id="btn-start">
+          <span>診断をはじめる</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="btn btn--ghost" id="btn-resume" hidden>続きから再開する</button>
+        <button type="button" class="btn btn--ghost" id="btn-show-last" hidden>前回の診断結果を見る</button>
+
+        <ul class="start__meta">
+          <li>⏱ 約1分</li>
+          <li>🔒 個人情報なし</li>
+          <li>💸 0円プランあり</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 質問画面 ===== -->
+    <section class="screen screen--quiz" id="screen-quiz" aria-label="診断の質問">
+      <div class="quiz">
+        <div class="quiz__bar">
+          <button type="button" class="quiz__back" id="btn-back" aria-label="前の質問に戻る">
+            <span aria-hidden="true">←</span> 戻る
+          </button>
+          <p class="quiz__count" aria-live="polite"><span id="q-num">1</span><small> / 10</small></p>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+        <p class="quiz__section" id="q-section">STYLE</p>
+
+        <div class="qcard" id="qcard">
+          <p class="qcard__no" id="q-label">Q1</p>
+          <h2 class="qcard__text" id="q-text">どんな雰囲気になりたい？</h2>
+          <div class="options" id="options" role="radiogroup" aria-labelledby="q-text"></div>
+        </div>
+
+        <div class="quiz__foot">
+          <img class="quiz__face js-char" src="./char-face.webp" width="294" height="320" alt="">
+          <p class="quiz__hint" id="q-hint">直感で選んでええで！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 分析中 ===== -->
+    <section class="screen screen--loading" id="screen-loading" aria-live="polite" aria-label="診断中">
+      <div class="loading">
+        <div class="loading__ring" aria-hidden="true"></div>
+        <p class="loading__title">診断中…</p>
+        <ul class="loading__steps" id="loading-steps">
+          <li>好み・なりたい印象を分析中</li>
+          <li>改善ポイントをチェック中</li>
+          <li>予算とシーンに合わせてコーデを作成中</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 結果画面（script.jsで生成） ===== -->
+    <section class="screen screen--result" id="screen-result" aria-label="診断結果">
+      <div class="result" id="result"></div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
